@@ -49,6 +49,7 @@ public record Isolator (
     private static final Identifier PRIMITIVE_MAP = PresenceFootsteps.id("config/primitivemap.json");
     private static final Identifier ACOUSTICS = PresenceFootsteps.id("config/acoustics");
     private static final Identifier VARIATOR = PresenceFootsteps.id("config/variator.json");
+    private static final Identifier PLAYER_ENTITY_ID = Identifier.withDefaultNamespace("player");
 
     public Isolator(SoundEngine engine) {
         this(new Variator(),
@@ -64,7 +65,7 @@ public record Isolator (
     }
 
     public Lookup<BlockState> blocks(EntityType<?> sourceType) {
-        if (sourceType == EntityType.PLAYER) {
+        if (PLAYER_ENTITY_ID.equals(BuiltInRegistries.ENTITY_TYPE.getKey(sourceType))) {
             return globalBlocks();
         }
         return blocks.getOrDefault(sourceType, globalBlocks());
